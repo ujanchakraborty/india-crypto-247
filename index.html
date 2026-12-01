@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India's First 24/7 Crypto Live Stream - 365 Days Straight</title>
+<meta name="description" content="India's first 24/7 crypto live stream. One stream, 365 days straight. Live charts, live market, day and night.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:#07090d; color:#EDEFF2; font-family:'Inter', Arial, sans-serif; min-height:100vh;
+    background-image:radial-gradient(1000px 620px at 50% -60px, rgba(247,147,26,.14), transparent 60%),
+                     radial-gradient(800px 800px at 90% 110%, rgba(46,189,107,.06), transparent 60%); }
+  .anton { font-family:'Anton', 'Arial Black', sans-serif; letter-spacing:.02em; }
+  .wrap { max-width:1060px; margin:0 auto; padding:34px 22px 130px; }
+
+  .topbar { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .live-pill { display:flex; align-items:center; gap:9px; background:#E8112D; color:#fff;
+    font-weight:800; font-size:17px; letter-spacing:.14em; padding:8px 16px 8px 13px; border-radius:6px; }
+  .live-dot { width:12px; height:12px; border-radius:50%; background:#fff; animation:pulse 1.2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.25} }
+  .topbar .spacer { flex:1; }
+  .chip { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.16);
+    border-radius:8px; padding:6px 15px; text-align:center; }
+  .chip .k { font-size:11px; font-weight:700; letter-spacing:.18em; color:#9AA3AF; }
+  .chip .v { font-size:23px; font-weight:800; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .chip .v .org { color:#F7931A; }
+
+  h1 { font-family:'Anton','Arial Black',sans-serif; font-size:clamp(52px, 10.5vw, 108px);
+    line-height:1.04; text-align:center; margin-top:56px; color:#fff; }
+  h1 .org { color:#F7931A; }
+  .sub { text-align:center; font-size:clamp(17px, 2.6vw, 22px); font-weight:600; color:#C7CDD6;
+    max-width:760px; margin:22px auto 0; line-height:1.55; }
+
+  .cta-row { display:flex; gap:14px; justify-content:center; margin-top:34px; flex-wrap:wrap; }
+  .btn { display:inline-block; text-decoration:none; font-weight:800; letter-spacing:.06em;
+    font-size:18px; padding:15px 30px; border-radius:9px; }
+  .btn-watch { background:#E8112D; color:#fff; }
+  .btn-watch:hover { background:#ff1f3d; }
+  .btn-ghost { background:rgba(255,255,255,.06); color:#fff; border:1px solid rgba(255,255,255,.2); }
+  .btn-ghost:hover { background:rgba(255,255,255,.12); }
+
+  .counters { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-top:52px; }
+  .counter { background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.12);
+    border-radius:12px; padding:24px 18px; text-align:center; }
+  .counter .k { font-size:13px; font-weight:700; letter-spacing:.2em; color:#9AA3AF; }
+  .counter .v { font-size:clamp(30px, 5.4vw, 46px); font-weight:800; margin-top:8px; font-variant-numeric:tabular-nums; }
+  .counter .v .org { color:#F7931A; }
+  .yearbar { height:16px; background:rgba(255,255,255,.08); border-radius:8px; overflow:hidden; margin-top:16px; }
+  .yearbar .fill { height:100%; width:0%; background:linear-gradient(90deg,#F7931A,#FFC24B); }
+  .yearbar-label { text-align:center; margin-top:9px; font-size:14px; font-weight:700; color:#C7CDD6; letter-spacing:.08em; }
+
+  .section-title { font-size:14px; font-weight:800; letter-spacing:.24em; color:#9AA3AF; margin:58px 0 16px; }
+  .prices { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; }
+  .coin { background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.12);
+    border-radius:12px; padding:20px 16px; text-align:center; }
+  .coin .sym { font-weight:800; font-size:16px; letter-spacing:.14em; color:#9AA3AF; }
+  .coin .px { font-weight:800; font-size:clamp(21px, 3.4vw, 29px); margin-top:7px; font-variant-numeric:tabular-nums; }
+  .coin .chg { font-weight:800; font-size:17px; margin-top:4px; font-variant-numeric:tabular-nums; }
+  .up { color:#2EBD6B; } .dn { color:#F6465D; }
+
+  .cards { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
+  .card { background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.12);
+    border-radius:12px; padding:26px 22px; }
+  .card .big { font-family:'Anton','Arial Black',sans-serif; font-size:34px; color:#fff; }
+  .card .big .org { color:#F7931A; }
+  .card p { margin-top:10px; font-size:16px; line-height:1.55; color:#C7CDD6; font-weight:500; }
+
+  .footer { margin-top:64px; text-align:center; color:#79828E; font-size:14px; line-height:1.7; font-weight:500; }
+
+  .ticker { position:fixed; left:0; bottom:0; width:100%; height:56px; z-index:10;
+    background:#0A0D12; border-top:2px solid #F7931A; overflow:hidden; display:flex; align-items:center; }
+  .ticker .tag { flex:0 0 auto; background:#F7931A; color:#111; font-weight:800; letter-spacing:.14em;
+    font-size:16px; padding:6px 14px; margin:0 16px 0 12px; border-radius:5px; z-index:2; }
+  .ticker .track { white-space:nowrap; animation:scroll 40s linear infinite; font-size:18px; font-weight:600; color:#D6DBE2; }
+  @keyframes scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .ticker .sep { color:#F7931A; font-weight:800; padding:0 13px; }
+
+  @media (max-width:760px) {
+    .counters { grid-template-columns:1fr; }
+    .prices { grid-template-columns:repeat(2, 1fr); }
+    .cards { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="live-pill"><div class="live-dot"></div>WE ARE LIVE</div>
+    <div class="spacer"></div>
+    <div class="chip"><div class="k">DAY</div><div class="v"><span id="dayNum">001</span><span class="org"> / 365</span></div></div>
+    <div class="chip"><div class="k">INDIA (IST)</div><div class="v" id="clock">--:--:--</div></div>
+  </div>
+
+  <h1>INDIA'S FIRST <span class="org">24/7</span><br>CRYPTO LIVE STREAM</h1>
+  <p class="sub">One stream. 365 days straight. Live charts, live trades and the Indian crypto
+     market, day and night, without a single break. It started on day one, and it does not stop.</p>
+
+  <div class="cta-row">
+    <a class="btn btn-watch" id="watchBtn" href="#" target="_blank" rel="noopener">WATCH LIVE ON YOUTUBE</a>
+    <a class="btn btn-ghost" id="xBtn" href="#" target="_blank" rel="noopener">FOLLOW ON X</a>
+    <a class="btn btn-ghost" id="tgBtn" href="#" target="_blank" rel="noopener">JOIN TELEGRAM</a>
+  </div>
+
+  <div class="counters">
+    <div class="counter"><div class="k">CURRENT DAY</div><div class="v"><span id="dayNum2">001</span><span class="org"> / 365</span></div></div>
+    <div class="counter"><div class="k">ON AIR FOR</div><div class="v" id="uptime">0d 00:00:00</div></div>
+    <div class="counter"><div class="k">DAYS COMPLETED</div><div class="v" id="daysDone">0</div></div>
+  </div>
+  <div class="yearbar"><div class="fill" id="yearFill"></div></div>
+  <div class="yearbar-label" id="yearPct">0.0% OF THE YEAR DONE - 365 DAYS. NO BREAKS. NO DAYS OFF.</div>
+
+  <div class="section-title">MARKET WATCH - LIVE PRICES (USD)</div>
+  <div class="prices">
+    <div class="coin"><div class="sym">BTC</div><div class="px" id="px-BTC">-</div><div class="chg" id="chg-BTC">-</div></div>
+    <div class="coin"><div class="sym">ETH</div><div class="px" id="px-ETH">-</div><div class="chg" id="chg-ETH">-</div></div>
+    <div class="coin"><div class="sym">SOL</div><div class="px" id="px-SOL">-</div><div class="chg" id="chg-SOL">-</div></div>
+    <div class="coin"><div class="sym">XRP</div><div class="px" id="px-XRP">-</div><div class="chg" id="chg-XRP">-</div></div>
+  </div>
+
+  <div class="section-title">THE CHALLENGE</div>
+  <div class="cards">
+    <div class="card"><div class="big">365 <span class="org">DAYS</span></div>
+      <p>One continuous live stream for a full year. No pauses, no restarts, no days off. If the stream is up, the challenge is alive.</p></div>
+    <div class="card"><div class="big">FIRST IN <span class="org">INDIA</span></div>
+      <p>Nobody in India has run a 24/7 crypto live stream for a year straight. This is the first attempt, and it is happening live, in public.</p></div>
+    <div class="card"><div class="big">LIVE <span class="org">MARKET</span></div>
+      <p>Charts on screen around the clock. Asia session, Europe session, US session, overnight dumps and 3 AM pumps, all of it, live.</p></div>
+  </div>
+
+  <div class="footer">
+    Educational content only. This is not financial advice. Crypto assets are unregulated in India and
+    highly volatile, trade at your own risk.<br>
+    Day counter runs on IST (Asia/Kolkata). Prices by CoinGecko, refreshed every 30 seconds.
+  </div>
+</div>
+
+<div class="ticker"><div class="tag">24/7 LIVE</div><div class="track" id="tickerTrack"></div></div>
+
+<script>
+  /* ================= CONFIG - edit these ================= */
+  const CONFIG = {
+    startDate: "2026-12-01T00:00:00+05:30",   // day 1 of the 365-day run (IST)
+    totalDays: 365,
+    youtubeUrl: "#",     // paste the channel / live link here
+    xUrl: "#",           // paste the X profile link here
+    telegramUrl: "#",    // paste the Telegram link here
+    tickerItems: [
+      "INDIA'S FIRST 24/7 CRYPTO LIVE STREAM",
+      "365 DAYS STRAIGHT - THE STREAM NEVER STOPS",
+      "LIVE CHARTS, LIVE TRADES, LIVE MARKET - DAY AND NIGHT",
+      "EDUCATIONAL CONTENT ONLY - THIS IS NOT FINANCIAL ADVICE",
+      "CRYPTO IS UNREGULATED IN INDIA - TRADE AT YOUR OWN RISK"
+    ]
+  };
+  /* ======================================================= */
+
+  const start = new Date(CONFIG.startDate).getTime();
+  const $ = id => document.getElementById(id);
+
+  if (CONFIG.youtubeUrl !== "#") $("watchBtn").href = CONFIG.youtubeUrl;
+  if (CONFIG.xUrl !== "#") $("xBtn").href = CONFIG.xUrl;
+  if (CONFIG.telegramUrl !== "#") $("tgBtn").href = CONFIG.telegramUrl;
+
+  const items = CONFIG.tickerItems.map(t => `${t}<span class="sep">///</span>`).join(" ");
+  $("tickerTrack").innerHTML = items + " " + items;
+
+  function pad(n, w) { return String(n).padStart(w, "0"); }
+
+  function tickClock() {
+    const now = new Date();
+    $("clock").textContent = now.toLocaleTimeString("en-GB", { timeZone: "Asia/Kolkata" });
+    const elapsed = Math.max(0, now.getTime() - start);
+    const dayFloat = elapsed / 86400000;
+    const day = Math.min(CONFIG.totalDays, Math.floor(dayFloat) + 1);
+    $("dayNum").textContent = pad(day, 3);
+    $("dayNum2").textContent = pad(day, 3);
+    $("daysDone").textContent = Math.floor(dayFloat);
+    const d = Math.floor(elapsed / 86400000);
+    const h = Math.floor(elapsed / 3600000) % 24;
+    const m = Math.floor(elapsed / 60000) % 60;
+    const s = Math.floor(elapsed / 1000) % 60;
+    $("uptime").textContent = `${d}d ${pad(h,2)}:${pad(m,2)}:${pad(s,2)}`;
+    const pct = Math.min(100, dayFloat / CONFIG.totalDays * 100);
+    $("yearFill").style.width = pct.toFixed(2) + "%";
+    $("yearPct").textContent = pct.toFixed(1) + "% OF THE YEAR DONE - 365 DAYS. NO BREAKS. NO DAYS OFF.";
+  }
+  tickClock(); setInterval(tickClock, 1000);
+
+  // live prices: CoinGecko primary (Binance API is blocked in India), Binance fallback. No key needed.
+  function setPrice(key, px, chg) {
+    if (typeof px !== "number" || isNaN(px)) return;
+    $("px-" + key).textContent = "$" + px.toLocaleString("en-US",
+      { minimumFractionDigits: px < 10 ? 3 : 2, maximumFractionDigits: px < 10 ? 3 : 2 });
+    const el = $("chg-" + key);
+    if (typeof chg === "number" && !isNaN(chg)) {
+      el.textContent = (chg >= 0 ? "+ " : "- ") + Math.abs(chg).toFixed(2) + "% (24h)";
+      el.className = "chg " + (chg >= 0 ? "up" : "dn");
+    } else { el.textContent = "-"; el.className = "chg"; }
+  }
+  async function loadPrices() {
+    try {
+      const r = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,ripple&vs_currencies=usd&include_24hr_change=true");
+      const d = await r.json();
+      setPrice("BTC", d.bitcoin.usd, d.bitcoin.usd_24h_change);
+      setPrice("ETH", d.ethereum.usd, d.ethereum.usd_24h_change);
+      setPrice("SOL", d.solana.usd, d.solana.usd_24h_change);
+      setPrice("XRP", d.ripple.usd, d.ripple.usd_24h_change);
+      return;
+    } catch (e) { /* fall through to Binance */ }
+    try {
+      const syms = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT"];
+      const list = syms.map(s => `"${s}"`).join(",");
+      const r = await fetch(`https://api.binance.com/api/v3/ticker/24hr?symbols=[${list}]`);
+      const data = await r.json();
+      const map = { BTCUSDT: "BTC", ETHUSDT: "ETH", SOLUSDT: "SOL", XRPUSDT: "XRP" };
+      for (const row of data) setPrice(map[row.symbol], parseFloat(row.lastPrice), parseFloat(row.priceChangePercent));
+    } catch (e) { /* keep last values on screen */ }
+  }
+  loadPrices(); setInterval(loadPrices, 30000);
+</script>
+</body>
+</html>
